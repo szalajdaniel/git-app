@@ -30,6 +30,7 @@ public class RepositoryService {
                 githubClient.fetchRepository(owner, repositoryName)
         );
     }
+
     @Recover
     public RepositoryDetailsDto recoverServerError(
             GithubServerException ex,
