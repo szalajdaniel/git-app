@@ -1,7 +1,7 @@
 package com.example.git_app.model.entity;
 
+import com.example.git_app.model.dto.GithubRepositoryDto;
 import com.example.git_app.model.dto.RepositoryDetailsDto;
-import com.example.git_app.model.dto.UpdateRepositoryCommand;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -56,10 +56,10 @@ public class GithubRepositoryEntity {
         return e;
     }
 
-    public void update(UpdateRepositoryCommand updateRepositoryCommand) {
-        this.description = updateRepositoryCommand.description();
-        this.cloneUrl = updateRepositoryCommand.cloneUrl();
-        this.starsCount = updateRepositoryCommand.stars();
+    public void update(GithubRepositoryDto githubRepositoryDto) {
+        this.description = githubRepositoryDto.description();
+        this.cloneUrl = githubRepositoryDto.cloneUrl();
+        this.starsCount = githubRepositoryDto.stargazersCount();
     }
 }
 

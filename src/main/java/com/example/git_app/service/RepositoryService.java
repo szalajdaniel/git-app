@@ -19,7 +19,7 @@ public class RepositoryService {
     @Transactional(readOnly = true)
     public RepositoryDetailsDto getRepositoryDetails(String owner, String repositoryName) {
         return repositoryMapper.toDetailsDto(
-                githubClient.fetchRepository(owner, repositoryName)
+                githubClient.getRepository(owner, repositoryName)
         );
     }
 

@@ -1,7 +1,6 @@
 package com.example.git_app.controller;
 
 import com.example.git_app.model.dto.RepositoryDetailsDto;
-import com.example.git_app.model.dto.UpdateRepositoryCommand;
 import com.example.git_app.service.LocalRepositoryService;
 import com.example.git_app.service.RepositoryService;
 import lombok.RequiredArgsConstructor;
@@ -33,9 +32,8 @@ public class LocalRepositoryController {
 
     @PutMapping("/{owner}/{repositoryName}")
     public RepositoryDetailsDto update(@PathVariable String owner,
-                                       @PathVariable String repositoryName,
-                                       @RequestBody UpdateRepositoryCommand updateRepositoryCommand) {
-        return localRepositoryService.updateLocalRepository(owner, repositoryName, updateRepositoryCommand);
+                                       @PathVariable String repositoryName) {
+        return localRepositoryService.updateLocalRepository(owner, repositoryName);
     }
 
     @DeleteMapping("/{owner}/{repositoryName}")

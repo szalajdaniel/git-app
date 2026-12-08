@@ -1,10 +1,11 @@
 package com.example.git_app.service;
 
+import com.example.git_app.client.GithubClient;
 import com.example.git_app.exception.LocalRepositoryNotFoundException;
 import com.example.git_app.exception.RepositoryAlreadyExistsException;
 import com.example.git_app.mapper.RepositoryMapper;
+import com.example.git_app.model.dto.GithubRepositoryDto;
 import com.example.git_app.model.dto.RepositoryDetailsDto;
-import com.example.git_app.model.dto.UpdateRepositoryCommand;
 import com.example.git_app.model.entity.GithubRepositoryEntity;
 import com.example.git_app.repository.RepositoryRepository;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,7 @@ public class LocalRepositoryService {
 
     private final RepositoryRepository jpaRepository;
     private final RepositoryMapper mapper;
+    private final GithubClient githubClient;
 
     @Transactional(readOnly = true)
     public RepositoryDetailsDto getLocalRepository(String owner, String name) {
@@ -32,9 +34,10 @@ public class LocalRepositoryService {
     }
 
     @Transactional
-    public RepositoryDetailsDto updateLocalRepository(String owner, String repositoryName, UpdateRepositoryCommand updateRepositoryCommand) {
+    public RepositoryDetailsDto updateLocalRepository(String owner, String repositoryName) {
         GithubRepositoryEntity entity = findOrThrow(owner, repositoryName);
-        entity.update(updateRepositoryCommand);
+        GithubRepositoryDto githubRepositoryDto = githubClient.getRepository(owner, repositoryName);
+        entity.update(githubRepositoryDto);
         return mapper.toDto(entity);
     }
 
