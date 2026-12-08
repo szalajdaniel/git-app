@@ -1,4 +1,4 @@
-package com.example.git_app.dto;
+package com.example.git_app.model.dto;
 
 import java.time.Instant;
 
