@@ -1,11 +1,15 @@
 package com.example.git_app.model.entity;
 
+import com.example.git_app.model.dto.RepositoryDetailsDto;
+import com.example.git_app.model.dto.UpdateRepositoryCommand;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
 import java.time.Instant;
 
+@AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Entity
@@ -40,28 +44,22 @@ public class GithubRepositoryEntity {
     @Column(name = "created_at")
     private Instant createdAt;
 
-    public GithubRepositoryEntity(
-            String owner,
-            String name,
-            String fullName,
-            String description,
-            String cloneUrl,
-            Integer starsCount,
-            Instant createdAt
-    ) {
-        this.owner = owner;
-        this.name = name;
-        this.fullName = fullName;
-        this.description = description;
-        this.cloneUrl = cloneUrl;
-        this.starsCount = starsCount;
-        this.createdAt = createdAt;
+    public static GithubRepositoryEntity create(String owner, String name, RepositoryDetailsDto details) {
+        GithubRepositoryEntity e = new GithubRepositoryEntity();
+        e.owner = owner;
+        e.name = name;
+        e.fullName = details.fullName();
+        e.description = details.description();
+        e.cloneUrl = details.cloneUrl();
+        e.starsCount = details.stars();
+        e.createdAt = details.createdAt();
+        return e;
     }
 
-    public void updateDetails(String fullName, String description, String cloneUrl, Integer starsCount) {
-        this.fullName = fullName;
-        this.description = description;
-        this.cloneUrl = cloneUrl;
-        this.starsCount = starsCount;
+    public void update(UpdateRepositoryCommand updateRepositoryCommand) {
+        this.description = updateRepositoryCommand.description();
+        this.cloneUrl = updateRepositoryCommand.cloneUrl();
+        this.starsCount = updateRepositoryCommand.stars();
     }
 }
+

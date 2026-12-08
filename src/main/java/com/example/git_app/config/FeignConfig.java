@@ -1,6 +1,6 @@
 package com.example.git_app.config;
 
-import com.example.git_app.client.GithubClientDecoder;
+import com.example.git_app.client.GithubErrorDecoder;
 import feign.Retryer;
 import feign.codec.ErrorDecoder;
 import org.springframework.context.annotation.Bean;
@@ -11,12 +11,11 @@ public class FeignConfig {
 
     @Bean
     public ErrorDecoder githubErrorDecoder() {
-        return new GithubClientDecoder();
+        return new GithubErrorDecoder();
     }
 
     @Bean
     public Retryer retryer() {
         return new Retryer.Default(500L, 2000L, 3);
     }
-
 }
