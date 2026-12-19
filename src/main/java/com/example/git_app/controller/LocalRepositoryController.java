@@ -33,7 +33,7 @@ public class LocalRepositoryController {
     @PutMapping("/{owner}/{repositoryName}")
     public RepositoryDetailsDto update(@PathVariable String owner,
                                        @PathVariable String repositoryName) {
-        return localRepositoryService.updateLocalRepository(owner, repositoryName);
+        return repositoryService.refreshRepository(owner, repositoryName);
     }
 
     @DeleteMapping("/{owner}/{repositoryName}")

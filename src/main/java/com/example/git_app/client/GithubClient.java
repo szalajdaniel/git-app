@@ -6,7 +6,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@FeignClient(name = "github-client", configuration = FeignConfig.class)
+@FeignClient(name = "github-client", configuration = FeignConfig.class, fallbackFactory = GithubClientFallbackFactory.class)
 
 public interface GithubClient {
 

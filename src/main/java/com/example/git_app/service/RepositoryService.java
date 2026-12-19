@@ -2,6 +2,7 @@ package com.example.git_app.service;
 
 import com.example.git_app.client.GithubClient;
 import com.example.git_app.mapper.RepositoryMapper;
+import com.example.git_app.model.dto.GithubRepositoryDto;
 import com.example.git_app.model.dto.RepositoryDetailsDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -28,4 +29,10 @@ public class RepositoryService {
         RepositoryDetailsDto details = getRepositoryDetails(owner, repositoryName);
         return localRepositoryService.saveLocalRepository(owner, repositoryName, details);
     }
+    public RepositoryDetailsDto refreshRepository(String owner, String repositoryName) {
+        localRepositoryService.assertExists(owner, repositoryName);
+        GithubRepositoryDto fresh = githubClient.getRepository(owner, repositoryName);
+        return localRepositoryService.updateLocalRepository(owner, repositoryName, fresh);
+    }
+
 }

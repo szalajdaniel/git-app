@@ -1,5 +1,6 @@
 package com.example.git_app.client;
 
+import com.example.git_app.exception.GithubApiException;
 import com.example.git_app.exception.RepositoryNotFoundException;
 import com.example.git_app.model.dto.GithubRepositoryDto;
 import com.github.tomakehurst.wiremock.WireMockServer;
@@ -95,11 +96,11 @@ class GithubClientRetryTest {
     }
 
     @Test
-    void throwsRetryableExceptionWhenAllAttemptsFail() {
+    void throwsGithubApiExceptionWhenAllAttemptsFailAndNoLocalCopy() {
         wireMock.stubFor(get(urlEqualTo(PATH)).willReturn(aResponse().withStatus(503)));
 
         assertThatThrownBy(() -> githubClient.getRepository("octocat", "hello-world"))
-                .isInstanceOf(RetryableException.class);
+                .isInstanceOf(GithubApiException.class);
 
         wireMock.verify(3, getRequestedFor(urlEqualTo(PATH)));
     }
